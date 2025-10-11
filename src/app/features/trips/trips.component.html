@@ -1,0 +1,29 @@
+﻿<section>
+  <h2>Trips</h2>
+
+  <form (ngSubmit)="add()" style="display:flex; gap:.5rem; flex-wrap:wrap; margin:.75rem 0;">
+    <input [(ngModel)]="draft.code" name="code" placeholder="Code (e.g., C01)" required />
+    <input [(ngModel)]="draft.title" name="title" placeholder="Title" required />
+    <input [(ngModel)]="draft.summary" name="summary" placeholder="Summary" required style="min-width:260px;" />
+    <input [(ngModel)]="draft.price" name="price" type="number" placeholder="Price" required />
+    <input [(ngModel)]="draft.nights" name="nights" type="number" placeholder="Nights" required />
+    <input [(ngModel)]="draft.image" name="image" placeholder="/img/beach.jpg" required />
+    <button type="submit">Add</button>
+  </form>
+
+  <div *ngIf="loading">Loading...</div>
+  <div *ngIf="error" style="color:#b00;">{{ error }}</div>
+
+  <ul style="list-style:none; padding:0;">
+    <li *ngFor="let t of trips" style="display:flex; align-items:center; gap:1rem; margin:.5rem 0;">
+      <img [src]="img(t)" alt=""
+           style="width:64px;height:40px;object-fit:cover;border-radius:.25rem;border:1px solid #ddd;" />
+      <div style="flex:1;">
+        <div><strong>{{ t.title }}</strong> ({{ t.code }}) - ${{ t.price }} / {{ t.nights }} night{{ t.nights === 1 ? "" : "s" }}</div>
+        <div style="opacity:.7;">{{ t.summary }}</div>
+      </div>
+      <a [routerLink]="['/trips', t.code, 'edit']">Edit</a>
+      <button (click)="del(t.code)">Delete</button>
+    </li>
+  </ul>
+</section>

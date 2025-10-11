@@ -1,0 +1,33 @@
+<section style="max-width:700px;">
+  <h2>Edit Trip: {{ code }}</h2>
+
+  <div *ngIf="loading">Loading…</div>
+  <div *ngIf="error" style="color:#b00; margin:.5rem 0;">{{ error }}</div>
+
+  <form *ngIf="trip" (ngSubmit)="save()"
+        style="display:grid; gap:.5rem; grid-template-columns: 1fr 2fr; align-items:center;">
+    <label>Code</label>
+    <input [value]="trip.code" disabled />
+
+    <label>Title</label>
+    <input [(ngModel)]="trip.title" name="title" required />
+
+    <label>Summary</label>
+    <input [(ngModel)]="trip.summary" name="summary" required />
+
+    <label>Price</label>
+    <input [(ngModel)]="trip.price" name="price" type="number" min="0" required />
+
+    <label>Nights</label>
+    <input [(ngModel)]="trip.nights" name="nights" type="number" min="1" required />
+
+    <label>Image</label>
+    <input [(ngModel)]="trip.image" name="image" required />
+
+    <div></div>
+    <div style="display:flex; gap:.5rem;">
+      <button type="submit">Save</button>
+      <a [routerLink]="['/']">Cancel</a>
+    </div>
+  </form>
+</section>
